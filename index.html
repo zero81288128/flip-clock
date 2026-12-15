@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flip Clock</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .clock {
+      display: flex;
+      gap: 5px;
+    }
+
+    .card {
+      position: relative;
+      width: 400px;
+      height: 600px;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #171313;
+      color: white;
+      box-shadow: 0 2px 5px #0002;
+    }
+
+    /* 숫자 카드 가운데 가로선 */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 0.5px;
+      background: #ffffff36;
+    }
+
+    .number {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding-top: 3px;
+      font-size: 185px;
+      font-weight: 700;
+      letter-spacing: 0.75px;
+      font-stretch: condensed;
+      transform: scaleY(1.2);
+      transform-origin: center;
+    }
+
+    .label {
+      position: absolute;
+      bottom: 12px;
+      z-index: 1;
+      font-size: 30px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transform: scaleY(1.2);
+      transform-origin: center;
+    }
+
+    .hour-card .label {
+      left: 11px;
+    }
+
+    .minute-card .label {
+      right: 11px;
+    }
+
+    /* 숫자가 바뀔 때 살짝 뒤집히는 효과 */
+    .flip {
+      animation: flip 0.35s ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes flip {
+      0% {
+        transform: rotateX(0);
+      }
+
+      45% {
+        transform: rotateX(-18deg);
+      }
+
+      100% {
+        transform: rotateX(0);
+      }
+    }
+
+    @media (max-width: 240px) {
+      .card {
+        width: 42vw;
+        height: 31vw;
+      }
+
+      .number {
+        font-size: 19vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="clock" aria-label="한국 시간 플립 시계">
+    <section class="card hour-card">
+      <span class="number" id="hour">00</span>
+      <span class="label" id="ampm">AM</span>
+    </section>
+
+    <section class="card minute-card">
+      <span class="number" id="minute">00</span>
+      <span class="label" id="weekday">MONDAY</span>
+    </section>
+  </main>
+
+  <script>
+    const hourElement = document.querySelector("#hour");
+    const minuteElement = document.querySelector("#minute");
+    const ampmElement = document.querySelector("#ampm");
+    const weekdayElement = document.querySelector("#weekday");
+
+    function updateClock() {
+      const now = new Date();
+
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+        weekday: "long"
+      }).formatToParts(now);
+
+      const values = {};
+
+      for (const part of parts) {
+        values[part.type] = part.value;
+      }
+
+      updateNumber(hourElement, values.hour);
+      updateNumber(minuteElement, values.minute);
+
+      ampmElement.textContent = values.dayPeriod.toUpperCase();
+      weekdayElement.textContent = values.weekday.toUpperCase();
+    }
+
+    function updateNumber(element, newValue) {
+      if (element.textContent !== newValue) {
+        element.textContent = newValue;
+        element.classList.remove("flip");
+
+        // 애니메이션을 다시 재생하기 위해 잠깐 초기화
+        void element.offsetWidth;
+
+        element.classList.add("flip");
+      }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
