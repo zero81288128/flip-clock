@@ -31,7 +31,7 @@
 
     .card {
       position: relative;
-      width: 60px;
+      width: 56px;
       height: 115px;
       overflow: hidden;
       border-radius: 8px;
@@ -57,32 +57,13 @@
       display: grid;
       place-items: center;
       padding-top: 3px;
-      font-size: 50px;
+      font-size: 40px;
       font-weight: 700;
       letter-spacing: -1px;
       font-stretch: condensed;
       transform: scaleY(1.15);
       transform-origin: center;
       text-align: center;
-    }
-
-    .label {
-      position: absolute;
-      bottom: 5px;
-      z-index: 1;
-      font-size: 6px;
-      font-weight: 700;
-      text-transform: uppercase;
-      transform: scaleY(1.2);
-      transform-origin: center;
-    }
-
-    .hour-card .label {
-      left: 8px;
-    }
-
-    .minute-card .label {
-      right: 8px;
     }
 
     /* 숫자가 바뀔 때 살짝 뒤집히는 효과 */
@@ -122,20 +103,16 @@
   <main class="clock" aria-label="한국 시간 플립 시계">
     <section class="card hour-card">
       <span class="number" id="hour">00</span>
-      <span class="label" id="ampm">AM</span>
     </section>
 
     <section class="card minute-card">
       <span class="number" id="minute">00</span>
-      <span class="label" id="weekday">MONDAY</span>
     </section>
   </main>
 
   <script>
     const hourElement = document.querySelector("#hour");
     const minuteElement = document.querySelector("#minute");
-    const ampmElement = document.querySelector("#ampm");
-    const weekdayElement = document.querySelector("#weekday");
 
     function updateClock() {
       const now = new Date();
@@ -144,8 +121,7 @@
         timeZone: "Asia/Seoul",
         hour: "2-digit",
         minute: "2-digit",
-        hour12: true,
-        weekday: "long"
+        hourCycle: "h23"
       }).formatToParts(now);
 
       const values = {};
@@ -156,9 +132,6 @@
 
       updateNumber(hourElement, values.hour);
       updateNumber(minuteElement, values.minute);
-
-      ampmElement.textContent = values.dayPeriod.toUpperCase();
-      weekdayElement.textContent = values.weekday.toUpperCase();
     }
 
     function updateNumber(element, newValue) {
