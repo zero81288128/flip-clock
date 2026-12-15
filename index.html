@@ -26,10 +26,10 @@
 
     .card {
       position: relative;
-      width: 96px;
-      height: 118px;
+      width: 86px;
+      height: 115px;
       overflow: hidden;
-      border-radius: 15px;
+      border-radius: 8px;
       background: #171313;
       color: white;
       box-shadow: 0 2px 5px #0002;
@@ -54,15 +54,16 @@
       padding-top: 3px;
       font-size: 58px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: -1px;
       font-stretch: condensed;
       transform: scaleY(1.15);
       transform-origin: center;
+      text-align: center;
     }
 
     .label {
       position: absolute;
-      bottom: 12px;
+      bottom: 5px;
       z-index: 1;
       font-size: 8px;
       font-weight: 700;
@@ -72,11 +73,11 @@
     }
 
     .hour-card .label {
-      left: 11px;
+      left: 8px;
     }
 
     .minute-card .label {
-      right: 11px;
+      right: 8px;
     }
 
     /* 숫자가 바뀔 때 살짝 뒤집히는 효과 */
