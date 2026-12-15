@@ -21,15 +21,15 @@
 
     .clock {
       display: flex;
-      gap: 5px;
+      gap: 4px;
     }
 
     .card {
       position: relative;
-      width: 86px;
-      height: 115px;
+      width: 69px;
+      height: 92px;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 6px;
       background: #171313;
       color: white;
       box-shadow: 0 2px 5px #0002;
@@ -42,7 +42,7 @@
       top: 50%;
       left: 0;
       right: 0;
-      height: 0.5px;
+      height: 0.4px;
       background: #ffffff36;
     }
 
@@ -51,10 +51,10 @@
       inset: 0;
       display: grid;
       place-items: center;
-      padding-top: 3px;
-      font-size: 58px;
+      padding-top: 2.4px;
+      font-size: 46px;
       font-weight: 700;
-      letter-spacing: -1px;
+      letter-spacing: -0.8px;
       font-stretch: condensed;
       transform: scaleY(1.15);
       transform-origin: center;
@@ -63,9 +63,9 @@
 
     .label {
       position: absolute;
-      bottom: 5px;
+      bottom: 4px;
       z-index: 1;
-      font-size: 8px;
+      font-size: 6.4px;
       font-weight: 700;
       text-transform: uppercase;
       transform: scaleY(1.2);
@@ -73,11 +73,11 @@
     }
 
     .hour-card .label {
-      left: 8px;
+      left: 6.4px;
     }
 
     .minute-card .label {
-      right: 8px;
+      right: 6.4px;
     }
 
     /* 숫자가 바뀔 때 살짝 뒤집히는 효과 */
@@ -102,12 +102,12 @@
 
     @media (max-width: 240px) {
       .card {
-        width: 42vw;
-        height: 31vw;
+        width: 34vw;
+        height: 25vw;
       }
 
       .number {
-        font-size: 19vw;
+        font-size: 15vw;
       }
     }
   </style>
