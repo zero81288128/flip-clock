@@ -10,26 +10,31 @@
       box-sizing: border-box;
     }
 
+    html,
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #ffffff;
+      padding: 0;
+      background: transparent;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
       font-family: Arial, Helvetica, sans-serif;
     }
 
     .clock {
       display: flex;
-      gap: 4px;
+      gap: 5px;
     }
 
     .card {
       position: relative;
-      width: 69px;
-      height: 92px;
+      width: 86px;
+      height: 115px;
       overflow: hidden;
-      border-radius: 6px;
+      border-radius: 8px;
       background: #171313;
       color: white;
       box-shadow: 0 2px 5px #0002;
@@ -42,7 +47,7 @@
       top: 50%;
       left: 0;
       right: 0;
-      height: 0.4px;
+      height: 0.5px;
       background: #ffffff36;
     }
 
@@ -51,10 +56,10 @@
       inset: 0;
       display: grid;
       place-items: center;
-      padding-top: 2.4px;
-      font-size: 46px;
+      padding-top: 3px;
+      font-size: 58px;
       font-weight: 700;
-      letter-spacing: -0.8px;
+      letter-spacing: -1px;
       font-stretch: condensed;
       transform: scaleY(1.15);
       transform-origin: center;
@@ -63,9 +68,9 @@
 
     .label {
       position: absolute;
-      bottom: 4px;
+      bottom: 5px;
       z-index: 1;
-      font-size: 6.4px;
+      font-size: 8px;
       font-weight: 700;
       text-transform: uppercase;
       transform: scaleY(1.2);
@@ -73,11 +78,11 @@
     }
 
     .hour-card .label {
-      left: 6.4px;
+      left: 8px;
     }
 
     .minute-card .label {
-      right: 6.4px;
+      right: 8px;
     }
 
     /* 숫자가 바뀔 때 살짝 뒤집히는 효과 */
@@ -102,12 +107,12 @@
 
     @media (max-width: 240px) {
       .card {
-        width: 34vw;
-        height: 25vw;
+        width: 42vw;
+        height: 31vw;
       }
 
       .number {
-        font-size: 15vw;
+        font-size: 19vw;
       }
     }
   </style>
